@@ -17,10 +17,10 @@ This requires somewhat significant changes to the build procedure. I imagine thi
 
 So of course Python is the only real option here. :8ball:
 
- * *Cross-platform*: Readily available on all Linuxes by default. Windows and OSX also supported.
- * *Image manipulation*: via [Pillow](https://pypi.python.org/pypi/Pillow/).
- * *Easy to maintain": Python is EZ amirite? Also, I hear Holiverh is quite familiar with Python.
- * *JSON*: In the standard library.
+ * **Cross-platform**: Readily available on all Linuxes by default. Windows and OSX also supported.
+ * **Image manipulation**: via [Pillow](https://pypi.python.org/pypi/Pillow/).
+ * **Easy to maintain**: Python is EZ amirite? Also, I hear Holiverh is quite familiar with Python.
+ * **JSON**: In the standard library.
 
 I imagine the interface to this script would be something trivial like:
 
