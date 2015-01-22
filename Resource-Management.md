@@ -13,6 +13,8 @@ Spritesheets are nice because it minimises the amount of text binding required f
 
 Instead of having a single spritesheet checked in, each source sprite is in its own file. Each file has an accompanying descriptor/metadata file which is used by the build script(s) and resource manager at runtime. This new build script looks at all the sprites (and their metadata) and builds one or more spritesheets from them. It also builds the necessary *stuff* to expose the sprites to the resource manager.
 
+A nice side effect of having sprites checked in as their own file is that it helps keep change history clean.
+
 This requires somewhat significant changes to the build procedure. I imagine this would be implemented as a CMake custom command which calls out to some other script. This script would need to be portable, easy to maintain and with preferably as few external dependencies as possible. It will need to be able to manipulate the individual sprite images into a spritesheet and write some configuration which I imagine will be encoded as JSON.
 
 So of course Python is the only real option here. :8ball:
