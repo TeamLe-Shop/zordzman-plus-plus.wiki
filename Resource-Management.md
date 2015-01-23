@@ -1,6 +1,43 @@
 Just some ideas for how resources are managed. Mostly from the client side perspective.
 
 
+# Resource Packages
+
+Currently all resources exist in the `resources/` directory. This includes HUD elements, maps, music and sprites. There is a requirement that servers be able to extend the resource collection. For example, the map the server is running may require an additional boss sprite which is unique to that map. Also, there may be a use case for servers to override resources that are currently provided by the `resources/` directory.
+
+To enable such functionality I feel its necessary to introduce the concept of 'resource packages'. Resource packages are responsible for providing the all the raw resources (e.g. image and audio files) as well as accompanying metadata.
+
+Resource packages should be easy to maintain and distribute. Resource packages should be built from multiple source files, rather than being some monolithic blob. This will be done in a similar way as spritesheets which is described below.
+
+As resource packages are a collection of smaller items its probably be best that they're implemented on top of some archive format (e.g. Tar). The actual layout of the resources within the archive shouldn't matter. For example, they could all just be dropped in the top-level. However, each package must have a top-level manifest file which describes its contents. For each resource contained, the manifest contains the corresponding *type*, symbolic name and the path to the file in the archive. It might also include fields which are tailored to the specific resource type.
+
+Assuming JSON, an example manifest may resemble the following:
+
+```json
+[
+    {
+        "type": "sprite",
+        "name": "foo",
+        "path": "spritesheet0.png",
+        "x": 0,
+        "y": 0,
+        "width": 50,
+        "height" 50
+    },
+    {
+        "type": "music",
+        "name": "title",
+        "path": "music/title.ogg"
+    }
+]
+``` 
+
+Resource names must be unique for each resource type. So, two sprites called `foo` is not allowed, but a sprite and music both called `foo` is fine.
+
+
+## Server-side Extensions and Overrides ####
+ 
+
 # Spritesheets #####
 
 Spritesheets are nice because it minimises the amount of text binding required for drawing each frame. However spritesheets can be difficult to maintain and use in-code. To alleviate these, two proposals:
