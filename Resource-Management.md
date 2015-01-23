@@ -36,6 +36,10 @@ Resource names must be unique for each resource type. So, two sprites called `fo
 
 
 ## Server-side Extensions and Overrides ####
+
+Maps may optionally include a resource package -- as in, the archive is encoded into the actual map file. The client then constructs a resource manager from the map's resource package and the default, 'base' package. Now, when a resource is looked up the resource manager first searches the map resource package first. If its not found in the map's package then the base packaged is checked.
+
+This allows maps to provide resources that override the default ones. They can also include resources that don't exist in the base package.
  
 
 # Spritesheets #####
