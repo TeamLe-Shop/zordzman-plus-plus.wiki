@@ -35,7 +35,7 @@ Assuming JSON, an example manifest may resemble the following:
 Resource names must be unique for each resource type. So, two sprites called `foo` is not allowed, but a sprite and music both called `foo` is fine.
 
 
-## Server-side Extensions and Overrides ####
+## Server-provided Extensions and Overrides ####
 
 Maps may optionally include a resource package -- as in, the archive is encoded into the actual map file. The client then constructs a resource manager from the map's resource package and the default, 'base' package. Now, when a resource is looked up the resource manager first searches the map resource package first. If its not found in the map's package then the base packaged is checked.
 
