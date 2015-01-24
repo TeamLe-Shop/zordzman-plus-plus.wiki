@@ -22,7 +22,7 @@ Assuming JSON, an example manifest may resemble the following:
         "x": 0,
         "y": 0,
         "width": 50,
-        "height" 50
+        "height": 50
     },
     {
         "type": "music",
