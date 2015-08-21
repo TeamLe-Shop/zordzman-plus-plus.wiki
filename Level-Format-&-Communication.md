@@ -38,11 +38,6 @@ Levels may want to use custom packages if the creator wants to display new graph
 
 The server currently sends an MD-5 hash of the level to the client, and the client searches through it's level directory for a file named that same hash. Clients can request the current map from the server if the server allows such actions. As of now there is no functionality to prevent subsequent requests for the map which could congest the network. The server, however, can choose to not handle map requests.
 
-Here is a table representing what the client does and does not need sent to it:
+# Storage
 
-| Data       | Yes/No |
-|------------|--------|
-| Tile Data  | Yes    |
-| Resources  | Yes    |
-| Entities   | No     |
-| Scripts    | No     |
+A proposed method of level data storage is the use of a tape archive, as it is very easy to read individual files from, and can also be used in conjunction with a compression method such as bzip2 or gzip.
