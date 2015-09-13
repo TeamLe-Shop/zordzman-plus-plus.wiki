@@ -1,43 +1,74 @@
-These are just some ideas for the Zordzman Level Format and how the server and client communicate elements of a level and level changes.
+Level Format & Communication
+============================
 
-Zordzman levels, currently, look something like this:
+Some ideas for the new level format.
 
-Name    | Description      | Position | Size
---------|------------------|----------|-----
-Width   | Width of level   | 0x0000   | 1
-Height  | Height of level  | 0x0001   | 1
-Spawn X | X Spawn position divided by 32 | 0x0002 | 1
-Spawn Y | Y Spawn position divided by 32 | 0x0003 | 1
-Tile Data | Tile data, each byte corresponds to a tile ID | 0x0004 | 0-65536
+Zordzman levels can be made up of multiple sub-levels that can each use their own unique set of resources (contained in a resource package).
+Since it's easier to separate sub-levels and resource packages into different files, we will store everything in a tape archive.
 
-So far, this only supports basic storage of tile data, level dimensions and spawn position specification.
+When loading a level (done by the server), it will need to know the following:
 
-# Format
+- Where to spawn new players (sub-level, position)
 
-## Entities
+And when loading a sub-level, it needs to know the following:
 
-Zordzman uses ECS (Entity-component-system) for entities, which means the levels themselves can define complex custom entities.
+- The object/tile data on that map (grass, scenery, rocks etc.)
+- Entity data (components)
+- What resources to use
 
-The entities should be considered a separate part of the level, Only the server needs to know about them, not the client. For the client, the level format will pretty much remain the same.
+## Hierarchy
 
-Each entity must store _all_ component data, so the server can create the entities at load time.
+```
+examplelevel.tar
+  |
+  + -- level_info
+  |
+  + -- sublevels/
+  |      |
+  |      + -- sublevel1
+  |      |
+  |      + -- sublevel2
+  |
+  + -- resources/
+  |      |
+  |      + -- snow.tar
+  |      |
+  |      + -- desert.tar
+  |
+  + -- script.lua
+```
 
-## Event scripting
+### Level Info
 
-Event scripting allows tiles and entities to change on events through a script. A possible candidate for the language to be used is Lua, because Python doesn't real. :8ball:
+A `level_info` file in JSON format :8ball: will describe the information needed when loading a Zordzman level.
 
-This, however, opens up the possibility of malicious code being ran by the server.
+```json
+{
+    "start": {
+       "level": "spawn",
+       "x": 4,
+       "y": 0
+    }
+}
+```
 
-Again, the client does not need to know about the event scripting.
+Levels referenced by name are prepended with 'sublevels/', so "spawn" would refer to "sublevels/spawn" within the
+archive.
 
-## Resource packages
+### Resources Directory
 
-Levels may want to use custom packages if the creator wants to display new graphics in the level. We could either embed the package in the level (much easier to deal with when sending it over to the client), or have a path name in the level point to the used resource package (all the resources + level does not need to be resent to the client for a minor change).
+This directory will contain all resource packages that may be used by the sublevels.
 
-# Communication
+### Lua Script
 
-The server currently sends an MD-5 hash of the level to the client, and the client searches through it's level directory for a file named that same hash. Clients can request the current map from the server if the server allows such actions. As of now there is no functionality to prevent subsequent requests for the map which could congest the network. The server, however, can choose to not handle map requests.
+This Lua script's event handlers are called upon certain events in the game simulation.
 
-# Storage
+## SubLevel Format
 
-A proposed method of level data storage is the use of a tape archive, as it is very easy to read individual files from, and can also be used in conjunction with a compression method such as bzip2 or gzip.
+As of now, sublevel data is stored as individual tiles, with a 4 byte header describing spawn position and dimensions.
+I suggest we instead use objects which are then expanded to tiles at runtime, with the following format:
+
+| Name      | Size    | Description                                  |
+|-----------|---------|----------------------------------------------|
+| Object ID | 2 bytes | The ID of the object, integer.               |
+| Extra     | 2 bytes | Extra data, could be dimensions              |
